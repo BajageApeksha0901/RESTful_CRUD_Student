@@ -1,13 +1,12 @@
 # Student Management RESTful API
 
-A production-structured **Spring Boot REST API** for managing student records, built with **Spring Data JPA**, **PostgreSQL**, and **Lombok**. The application implements full CRUD operations, clean layered architecture, custom deletion confirmation responses, and **soft-delete** persistence so deleted records remain safely archived in the database.
+A production-structured **Spring Boot REST API** for managing student records, built with **Spring Data JPA**, **PostgreSQL**, and **Lombok**. The application implements full CRUD operations, clean layered architecture, and custom deletion confirmation responses.
 
 ---
 
 ## Features
 
 * **Full CRUD Operations:** Create, retrieve, update, and delete student records via RESTful HTTP endpoints.
-* **Soft-Delete Mechanism:** Marks student records as inactive/deleted rather than permanently removing rows from PostgreSQL, preserving historical data integrity.
 * **Custom Deletion Responses:** Returns structured, informative confirmation messages upon record deletion.
 * **Layered Architecture:** Clean separation of concerns across Controller, Service, Repository, and Entity layers.
 * **Boilerplate Reduction:** Uses **Lombok** (`@Data`, `@NoArgsConstructor`, `@AllArgsConstructor`, etc.) for clean, maintainable domain models.
@@ -34,9 +33,9 @@ RESTful_CRUD_Student/
 ├── src/
 │   ├── main/
 │   │   ├── java/com/example/student/
-│   │   │   ├── Student.java              # JPA Entity mapped to PostgreSQL table with soft-delete flag
+│   │   │   ├── Student.java              # JPA Entity mapped to PostgreSQL table
 │   │   │   ├── StudentRepository.java    # Spring Data JPA interface for database queries
-│   │   │   ├── StudentService.java       # Business logic, validation, and soft-delete handling
+│   │   │   ├── StudentService.java       # Business logic and validation layer
 │   │   │   ├── StudentController.java    # REST endpoints and HTTP response handling
 │   │   │   └── StudentApplication.java   # Main Spring Boot entry point
 │   │   └── resources/
@@ -109,10 +108,10 @@ The server will start on **`http://localhost:8080`**.
 | HTTP Method | Endpoint | Description | Success Status |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/students` | Create a new student record | `201 Created` / `200 OK` |
-| `GET` | `/students` | Fetch all active (non-deleted) students | `200 OK` |
-| `GET` | `/students/{id}` | Fetch an active student by ID | `200 OK` |
+| `GET` | `/students` | Fetch all students | `200 OK` |
+| `GET` | `/students/{id}` | Fetch a student by ID | `200 OK` |
 | `PUT` | `/students/{id}` | Update an existing student's details | `200 OK` |
-| `DELETE` | `/students/{id}` | Soft-delete a student by ID | `200 OK` |
+| `DELETE` | `/students/{id}` | Delete a student by ID | `200 OK` |
 
 ---
 
@@ -133,8 +132,7 @@ The server will start on **`http://localhost:8080`**.
   "id": 1,
   "name": "Apeksha Bajage",
   "email": "apeksha@example.com",
-  "course": "Computer Science",
-  "deleted": false
+  "course": "Computer Science"
 }
 ```
 
@@ -154,7 +152,7 @@ curl -X GET http://localhost:8080/students
 }
 ```
 
-#### 4. Soft-Delete a Student (`DELETE /students/1`)
+#### 4. Delete a Student (`DELETE /students/1`)
 **cURL Example:**
 ```bash
 curl -X DELETE http://localhost:8080/students/1
@@ -167,5 +165,6 @@ Student with ID 1 has been successfully deleted.
 ---
 
 ## Author
+
 **Apeksha Bajage**  
 GitHub: [@BajageApeksha0901](https://github.com/BajageApeksha0901)
